@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body onload="loadDashboard()">
+
+<header class="scroll-hidden">
+    <h1>Student Dashboard</h1>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+</header>
+
+<div class="dashboard">    
+
+    <div class="card scroll-hidden">
+        <h3>Attendance</h3>
+        <div class="attendance-container">
+            <svg class="progress-ring" width="120" height="120">
+                <circle class="progress-ring__background" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                <circle id="attendanceCircle" class="progress-ring__circle" stroke="#4facfe" stroke-width="8" stroke-dasharray="314.15" stroke-dashoffset="314.15" stroke-linecap="round" fill="transparent" r="50" cx="60" cy="60"/>
+            </svg>
+            <div class="attendance-text">
+                <span id="attendance">0</span>%
+            </div>
+        </div>
+        <p id="attendanceStatus" style="font-size: 0.9rem; font-weight: bold;"></p>
+    </div>
+
+    <div class="card scroll-hidden">
+        <h2>Welcome, <span id="studentName"></span> 👋</h2>
+        <p><strong>Course:</strong> B Pharmacy / Pharma D</p>
+        <p><strong>Status:</strong> Active</p>
+    </div>
+
+</div>
+
+<script src="js/script.js"></script>
+
+<a href="https://wa.me/919100574966" class="whatsapp-float" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+<footer class="main-footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h3>Aditya Pharmacy</h3>
+            <p>Providing excellence in pharmaceutical education and research at Surampalem.</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="faculty.html">Faculty</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Portals</h3>
+            <ul>
+                <li><a href="login.html">Student Login</a></li>
+                <li><a href="admin-login.html">Admin Access</a></li>
+                <li><a href="register.html">New Registration</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <ul>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="https://wa.me/919100574966">WhatsApp Support</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>© 2026 Aditya College of Pharmacy | All Rights Reserved</p>
+    </div>
+</footer>
+
+</body>
+</html>

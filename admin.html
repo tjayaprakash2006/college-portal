@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Admin Panel</h1>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<section>
+    <div class="card" style="width: 90%; max-width: 1000px;">
+        <h2>Student Records</h2>
+        
+       <div style="text-align: center; margin-bottom: 20px;">
+    <input type="text" id="adminSearch" onkeyup="filterStudents()" placeholder="Search by Student Name or ID..." 
+           style="width: 80%; max-width: 600px; padding: 12px; border-radius: 25px; border: 1px solid #4facfe; outline: none; background: rgba(255,255,255,0.9); margin-bottom: 15px;">
+
+    <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+        
+        <button onclick="openModal()" class="btn-edit" style="background: #4facfe;">
+            + Add New Student 👤
+        </button>
+
+        <button onclick="downloadStudentList()" class="btn-edit" style="background: #27ae60;">
+            Download Student List (TXT) 📥
+        </button>
+
+        <button onclick="deleteSelectedStudents()" class="btn-delete">
+            Delete Selected 🗑️
+        </button>
+    </div>
+</div>
+
+<div id="addStudentModal" style="display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.6); backdrop-filter:blur(5px);">
+    <div class="card" style="position:relative; margin:10% auto; width:90%; max-width:400px; padding:30px; border-radius:15px; background:white; color: #333;">
+        <span onclick="closeModal()" style="position:absolute; right:20px; top:10px; cursor:pointer; font-size:1.5rem;">&times;</span>
+        <h2 style="color:#4facfe; margin-bottom:20px;">Register New Student</h2>
+        
+        <input type="text" id="newUsername" placeholder="Enter Username" style="width:100%; padding:12px; margin-bottom:15px; border-radius:8px; border:1px solid #ccc;">
+        <input type="password" id="newPassword" placeholder="Enter Password" style="width:100%; padding:12px; margin-bottom:20px; border-radius:8px; border:1px solid #ccc;">
+        
+        <button onclick="addNewStudent()" style="width:100%; padding:12px; background:#4facfe; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">
+            Confirm & Add
+        </button>
+    </div>
+</div>
+        <table border="1" width="100%">
+            <thead>
+                <tr>
+                    <th><input type="checkbox" id="selectAll" onclick="toggleSelectAll()"></th>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Attendance (%)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="studentTable">
+                <tr><td colspan="5">Loading data...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script src="js/script.js"></script>
+
+<footer class="main-footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h3>Aditya Pharmacy</h3>
+            <p>Providing excellence in pharmaceutical education and research at Surampalem.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="faculty.html">Faculty</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Portals</h3>
+            <ul>
+                <li><a href="login.html">Student Login</a></li>
+                <li><a href="admin-login.html">Admin Access</a></li>
+                <li><a href="register.html">New Registration</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <ul>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="https://wa.me/919100574966">WhatsApp Support</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Aditya College of Pharmacy | All Rights Reserved</p>
+    </div>
+</footer>
+
+<a href="https://wa.me/919100574966" class="whatsapp-float" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+</body>
+</html>
